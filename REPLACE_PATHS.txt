@@ -1,0 +1,11 @@
+EventHub booking lifecycle hotfix — file notes
+
+Changed files:
+- Backend/app/main.py
+- Backend/app/models.py
+- Backend/app/routers/requests.py
+- Backend/tests/test_booking_lifecycle.py
+
+The archive also includes the previously updated EventHub source (role-specific dashboards, notification bell, booking form and time picker). It intentionally does not include eventhub.db or .env.
+
+Copy/extract source into C:\Projects\DBS\EventHub, but keep your current Backend\eventhub.db, Backend\.env, Backend\.venv and Frontend\node_modules unchanged.
