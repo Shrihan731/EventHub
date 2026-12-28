@@ -1,39 +1,216 @@
-# EventHub Frontend
+# EventHub – Frontend
 
-A premium React + TypeScript frontend for the EventHub campus event vendor management project. Includes a marketing/marketplace landing page, organizer workspace, vendor workspace, admin console, real API data queries, forms for supported create operations, event deletion, skeleton loading, error/retry states and responsive motion design.
+The frontend application for **EventHub**, a full-stack campus event and vendor management platform. Built with React, TypeScript and Vite, it provides dedicated interfaces for organizers, vendors and administrators to manage campus events, vendor services, service requests and bookings.
 
-## Requirements
-- Node.js 20+ (recommended)
-- Existing EventHub FastAPI backend running locally
+## Overview
 
-## Setup
+EventHub connects campus event organizers with service providers through a centralized platform. The frontend communicates with the FastAPI backend through REST APIs and provides role-specific workspaces with authenticated access.
+
+## Features
+
+### Authentication & Account Management
+- Organizer registration and login.
+- Vendor registration with an application approval workflow.
+- JWT-based authentication.
+- Authenticated API requests using Bearer tokens.
+- Session-based token storage.
+- Role-specific access to organizer, vendor and administrator workspaces.
+- Logout and session management.
+
+### Organizer Workspace
+- View dashboard summaries and platform activity.
+- Create and manage campus events.
+- Discover vendors and their services.
+- Submit service requests with requirements, budgets and scheduling details.
+- Review vendor offers.
+- Select vendor offers and manage booking requests.
+- Submit organization affiliation requests.
+- Track booking and request statuses.
+
+### Vendor Workspace
+- View and manage vendor business profile.
+- Create and manage services.
+- Receive incoming service requests.
+- Submit offers to organizers.
+- Manage booking decisions and booking-related workflows.
+- Track application approval status.
+
+### Administrator Console
+- View platform dashboard information.
+- Manage users and organizations.
+- Manage campus events, vendors and services.
+- Review and approve or reject vendor applications.
+- Review organization affiliation requests.
+- Monitor bookings and platform activity.
+
+### Interface & User Experience
+- Responsive dashboard layouts.
+- Light and dark themes.
+- Interactive components and animations.
+- Search and filtering.
+- Loading skeletons and error states.
+- API connection status indicators.
+- Notifications and dashboard refresh functionality.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 18 | UI development |
+| TypeScript | Type-safe application development |
+| Vite | Development server and build tool |
+| React Router | Client-side routing |
+| TanStack React Query | API data fetching and caching |
+| Framer Motion | UI animations |
+| Lucide React | Icons |
+| CSS | Styling and responsive layouts |
+
+## Project Structure
+
+```text
+Frontend/
+│
+├── public/
+│
+├── src/
+│   ├── lib/
+│   │   └── api.ts
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── styles.css
+│   └── vite-env.d.ts
+│
+├── .env.example
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+└── vite.config.ts
+```
+
+## Prerequisites
+
+- Node.js 20 or later.
+- npm.
+- EventHub FastAPI backend running locally.
+
+## Installation & Setup
+
+### 1. Navigate to the frontend directory
+
+```bash
+cd Frontend
+```
+
+### 2. Install dependencies
+
 ```bash
 npm install
-cp .env.example .env
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file using the example configuration:
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+The default configuration is:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Update the API URL if the backend is running on a different address.
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-By default the frontend uses `http://127.0.0.1:8000`. Change `VITE_API_BASE_URL` in `.env` if your backend runs elsewhere. Start the backend according to its own README and ensure CORS allows the Vite development origin (usually `http://localhost:5173`).
+The frontend will be available at:
 
-## Build
+```text
+http://localhost:5173
+```
+
+Make sure the backend is running and its CORS configuration permits the frontend origin.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm install` | Install project dependencies |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run preview` | Preview the production build locally |
+
+### Production Build
+
+Run:
+
 ```bash
 npm run build
+```
+
+The optimized production files are generated in the `dist/` directory.
+
+To preview the build:
+
+```bash
 npm run preview
 ```
 
-## Implemented frontend operations
-- Read users, organizations, events, vendors, services, bookings and health endpoint.
-- Create user, organization, event, vendor, service and booking records using API endpoints.
-- Delete events using the supported DELETE endpoint.
-- Search locally among loaded vendor/event/booking records.
-- Organizer, vendor and admin dashboard views; role selector is explicitly demo-only.
-- Dashboard summaries derived from API records.
-- Loading skeletons, API offline status, error feedback and refresh.
+## Backend Integration
 
-## Backend limitations surfaced in the UI
-The current API does not provide secure login, authorization, vendor update, event update, booking status changes, vendor availability, ratings, persistent portfolio uploads, or a reliable endpoint to list a vendor's service associations. Role switching is not security. The booking form uses the actual API but booking creation may fail until the selected service is associated with that vendor through the backend. The current frontend does not fabricate successful mutations or pretend unsupported features are implemented.
+The frontend communicates with the EventHub FastAPI backend through the API utility module:
+
+```text
+src/lib/api.ts
+```
+
+The API module handles:
+- Authentication and registration.
+- JWT token management.
+- Automatic authorization headers.
+- API requests and response handling.
+- Error handling and network connectivity failures.
+- Event, vendor, service, organization and booking operations.
+- Service requests, vendor offers and notifications.
+
+The backend API documentation is available at:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Authentication & Security
+
+- Password hashing and credential verification are handled by the backend.
+- JWT access tokens are issued by the backend after successful login.
+- Protected API requests include the access token in the Authorization header.
+- User roles are determined by the authenticated backend account.
+- Vendor applications require administrator approval.
+- Administrator accounts are provisioned through a trusted backend process rather than public administrator registration.
+
+Frontend role-specific interfaces are not a substitute for backend authorization. Access control must be enforced by the backend.
 
 ## Notes
-- Marketing photos load from Unsplash and require internet access. Replace them with locally licensed project assets if required.
-- Vendor images are illustrative category imagery, not vendor portfolio data.
-- The create forms use the field names described in the supplied project brief. Verify field names against your current backend schemas before demoing.
+
+- The frontend requires the EventHub backend for its application data and authenticated workflows.
+- Marketing and illustrative images use externally hosted Unsplash images and require an internet connection.
+- API availability and functionality depend on the backend service and its database configuration.
+- Environment-specific configuration should be maintained in `.env`, not committed to GitHub.
+
+---
+
+**EventHub – Bringing Campus Events and Vendors Together.**
