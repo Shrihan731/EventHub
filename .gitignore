@@ -1,21 +1,40 @@
 ﻿# Python
-.venv/
-venv/
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+env/
 
-# Node / frontend
-node_modules/
-dist/
-.vite/
-
-# Secrets
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# Local development artifacts
-*.log
+# Databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+
+# IDE and OS
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
